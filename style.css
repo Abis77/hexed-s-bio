@@ -1,0 +1,123 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    cursor: none; /* Hide default cursor */
+}
+
+body {
+    background: #000;
+    font-family: 'VT323', monospace;
+    color: white;
+    overflow: hidden;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Background Video */
+#bg-video {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    min-width: 100%;
+    min-height: 100%;
+    z-index: -1;
+    filter: brightness(0.4);
+}
+
+/* Overlay */
+#overlay {
+    position: fixed;
+    inset: 0;
+    background: black;
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 1s ease;
+}
+
+.blink {
+    animation: blinker 1.5s linear infinite;
+    font-size: 2rem;
+    letter-spacing: 5px;
+}
+
+/* Main Card */
+.container {
+    background: rgba(0, 0, 0, 0.8);
+    padding: 2rem;
+    border-radius: 15px;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    opacity: 0;
+    transform: scale(0.9);
+    transition: all 0.5s ease;
+}
+
+/* PFP & Orbiting Light */
+.pfp-wrapper {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 1.5rem;
+}
+
+.pfp {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid white;
+}
+
+.orbit-light {
+    position: absolute;
+    top: -5px;
+    left: -5px;
+    right: -5px;
+    bottom: -5px;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    border-top: 3px solid #fff;
+    animation: spin 2s linear infinite;
+    box-shadow: 0 0 10px #fff;
+}
+
+/* Typography */
+h1 { font-size: 3rem; margin-bottom: 0.5rem; }
+.description { font-size: 1.2rem; color: #ccc; margin-bottom: 2rem; }
+
+/* Sliders */
+.controls { margin-top: 2rem; }
+.slider-group { margin: 10px 0; display: flex; align-items: center; justify-content: space-between; }
+input[type="range"] { accent-color: #fff; cursor: none; }
+
+/* Glowing Cursor */
+#cursor {
+    width: 8px;
+    height: 8px;
+    background: white;
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 999;
+    box-shadow: 0 0 15px 5px rgba(255,255,255,0.5);
+}
+
+.particle {
+    position: fixed;
+    width: 4px;
+    height: 4px;
+    background: white;
+    pointer-events: none;
+    border-radius: 50%;
+    opacity: 0.8;
+}
+
+/* Animations */
+@keyframes spin { 100% { transform: rotate(360deg); } }
+@keyframes blinker { 50% { opacity: 0; } }
